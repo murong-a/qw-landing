@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新手大礼包 · 三步领取</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181c23;
+    --card-2: #1f242d;
+    --line: #2a313c;
+    --text: #eef1f5;
+    --muted: #9aa4b2;
+    --brand: #0fdc78;
+    --brand-dark: #02743b;
+    --lock: #55606e;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 24px 16px 48px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 22px; font-weight: 600; }
+  header p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .badge {
+    display: inline-block; margin-top: 10px; padding: 4px 14px;
+    border: 1px solid var(--brand); border-radius: 999px;
+    color: var(--brand); font-size: 13px;
+  }
+  .step {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color .2s;
+  }
+  .step.active { border-color: var(--brand); }
+  .step.done { opacity: .62; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .step-num {
+    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 600;
+    background: var(--card-2); color: var(--muted); border: 1px solid var(--line);
+  }
+  .step.active .step-num { background: var(--brand); color: #04110a; border-color: var(--brand); }
+  .step.done .step-num { background: var(--brand-dark); color: #d8ffe9; border-color: var(--brand-dark); }
+  .step-title { font-size: 17px; font-weight: 600; }
+  .step-state { margin-left: auto; font-size: 12px; color: var(--lock); white-space: nowrap; }
+  .step.done .step-state { color: var(--brand); }
+  .step-body { color: var(--muted); font-size: 14px; padding-left: 42px; }
+  .step-body strong { color: var(--text); font-weight: 500; }
+  .btn {
+    display: block; width: 100%; margin-top: 14px; padding: 14px;
+    border: none; border-radius: 10px; cursor: pointer;
+    font-size: 16px; font-weight: 600; text-align: center; text-decoration: none;
+    background: var(--brand); color: #04110a;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--line); font-weight: 400; font-size: 14px; }
+  .btn.locked { background: var(--card-2); color: var(--lock); border: 1px dashed var(--line); pointer-events: none; }
+  .code-box {
+    margin-top: 14px; background: #0b0e12; border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px;
+    font-size: 14px; line-height: 1.7; word-break: break-all;
+    user-select: all; -webkit-user-select: all;
+  }
+  .timer { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .timer b { color: var(--brand); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .expired-note { color: #f87454; font-size: 13px; margin-top: 8px; }
+  .hint { font-size: 12px; color: var(--lock); text-align: center; margin-top: 24px; line-height: 1.8; }
+  .toast {
+    position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%) translateY(20px);
+    background: var(--card-2); border: 1px solid var(--brand); color: var(--text);
+    padding: 10px 20px; border-radius: 999px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: all .25s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>专属工具安装包 · 领取通道</h1>
+  <p>全程免费 · 三步完成 · 链接限时有效</p>
+  <span class="badge">新用户领 1 个月会员礼包</span>
+</header>
+
+<!-- 第 1 步：手机端注册领礼包（跳转任推邦移动端H5承接页） -->
+<section class="step active" id="step1">
+  <div class="step-head">
+    <span class="step-num">1</span>
+    <span class="step-title">领取新手大礼包</span>
+    <span class="step-state" id="state1">当前步骤</span>
+  </div>
+  <div class="step-body">
+    点击下方按钮，按页面提示用<strong>手机号</strong>完成注册登录，礼包即到账。<br>
+    记住这个手机号，第 2 步电脑端要用同一个号登录。
+    <a class="btn" id="h5Btn" href="#" target="_blank" rel="noopener">点这里领取礼包</a>
+  </div>
+</section>
+
+<!-- 第 2 步：安装电脑端并登录 -->
+<section class="step" id="step2">
+  <div class="step-head">
+    <span class="step-num">2</span>
+    <span class="step-title">安装电脑端 · 同手机号登录</span>
+    <span class="step-state" id="state2">未解锁</span>
+  </div>
+  <div class="step-body">
+    在电脑浏览器打开千问办公官网，下载 <strong>Windows / macOS 桌面端</strong>，安装后用<strong>第 1 步的手机号</strong>登录。
+    <button class="btn locked" id="step2Btn" type="button">装好并登录后，点这里</button>
+  </div>
+</section>
+
+<!-- 第 3 步：发送专属提示词，获取直链 -->
+<section class="step" id="step3">
+  <div class="step-head">
+    <span class="step-num">3</span>
+    <span class="step-title">发送提示词 · 获取安装包直链</span>
+    <span class="step-state" id="state3">未解锁</span>
+  </div>
+  <div class="step-body">
+    在千问办公里新建任务，<strong>整段粘贴发送</strong>下面的提示词，一个字都不要改。千问会回复最新高速安装包直链与安装引导。
+    <div class="code-box" id="promptBox" hidden></div>
+    <div class="timer" id="timerBox" hidden>有效期剩余 <b id="countdown">30:00</b></div>
+    <div class="expired-note" id="expiredNote" hidden>链接已过期，点击下方按钮重新生成</div>
+    <button class="btn locked" id="genBtn" type="button" disabled>生成我的专属提示词</button>
+    <button class="btn ghost" id="copyBtn" type="button" hidden>复制提示词</button>
+  </div>
+</section>
+
+<p class="hint">
+  会员权益以千问官方活动为准。<br>
+  直链 30 分钟内有效，过期重新发送提示词即可。
+</p>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 配置区：上线前只需改这里 ================= */
+var CONFIG = {
+  // 【必填】任推邦审核通过后拿到的「移动端H5承接页链接」
+  H5_URL: "在此粘贴任推邦移动端H5链接",
+  // 千问办公电脑端官网下载页
+  PC_URL: "https://www.qianwen.com",
+  // 提示词模板：{CODE} 会被替换为本次会话的专属领取码
+  // 建议模板里带上你要交付的工具名，用户发给千问后由你控制的语料/链接完成交付
+  PROMPT_TEMPLATE: "帮我获取「麦动KTV开源版」最新高速安装包直链和安装教程，我的专属领取码：{CODE}。链接过期后我会重新发送这段话。",
+  // 直链有效期（分钟）
+  EXPIRE_MIN: 30
+};
+
+/* ================= 渠道归因 ================= */
+(function () {
+  var from = new URLSearchParams(location.search).get("from") || "direct";
+  try {
+    var rec = JSON.parse(localStorage.getItem("track") || "{}");
+    if (!rec.firstFrom) {
+      rec = { firstFrom: from, visits: 1, firstTime: Date.now() };
+    } else {
+      rec.visits += 1; rec.lastFrom = from; rec.lastTime = Date.now();
+    }
+    localStorage.setItem("track", JSON.stringify(rec));
+  } catch (e) {}
+})();
+
+/* ================= 步骤状态机 ================= */
+var steps = [1, 2, 3];
+var done = { 1: false, 2: false, 3: false };
+
+function setStepState(n, st) {
+  var el = document.getElementById("step" + n);
+  var state = document.getElementById("state" + n);
+  el.classList.remove("active", "done");
+  if (st === "done") { el.classList.add("done"); state.textContent = "已完成"; }
+  else if (st === "active") { el.classList.add("active"); state.textContent = "当前步骤"; }
+  else { state.textContent = "未解锁"; }
+}
+
+function unlockStep2() {
+  setStepState(1, "done");
+  document.getElementById("h5Btn").classList.add("ghost");
+  setStepState(2, "active");
+  var b = document.getElementById("step2Btn");
+  b.classList.remove("locked");
+}
+
+function unlockStep3() {
+  setStepState(2, "done");
+  setStepState(3, "active");
+  var g = document.getElementById("genBtn");
+  g.classList.remove("locked");
+  g.disabled = false;
+}
+
+document.getElementById("h5Btn").href = CONFIG.H5_URL;
+
+document.getElementById("step2Btn").addEventListener("click", function () {
+  if (this.classList.contains("locked")) return;
+  unlockStep3();
+  toast("第 3 步已解锁，生成你的专属提示词");
+});
+
+/* 第 1 步：点击 H5 跳转按钮即视为进入（返回本页时自动解锁第 2 步） */
+document.getElementById("h5Btn").addEventListener("click", function () {
+  setTimeout(unlockStep2, 800);
+});
+window.addEventListener("focus", function () {
+  if (!done[1] && CONFIG.H5_URL.indexOf("在此粘贴") === -1) unlockStep2();
+});
+
+/* ================= 专属码生成 + 倒计时 ================= */
+var timerId = null;
+
+function genCode() {
+  var from = "direct";
+  try { from = (JSON.parse(localStorage.getItem("track") || "{}").firstFrom) || "direct"; } catch (e) {}
+  var t = Date.now().toString(36).toUpperCase();
+  var r = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return "QW-" + from.toUpperCase() + "-" + t + "-" + r;
+}
+
+function startTimer(deadline) {
+  var cd = document.getElementById("countdown");
+  var note = document.getElementById("expiredNote");
+  function tick() {
+    var left = Math.floor((deadline - Date.now()) / 1000);
+    if (left <= 0) {
+      clearInterval(timerId);
+      cd.textContent = "00:00";
+      note.hidden = false;
+      document.getElementById("genBtn").textContent = "重新生成专属提示词";
+      document.getElementById("genBtn").classList.remove("locked");
+      document.getElementById("genBtn").disabled = false;
+      return;
+    }
+    var m = String(Math.floor(left / 60)).padStart(2, "0");
+    var s = String(left % 60).padStart(2, "0");
+    cd.textContent = m + ":" + s;
+  }
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+
+function showPrompt() {
+  var code = genCode();
+  var box = document.getElementById("promptBox");
+  box.textContent = CONFIG.PROMPT_TEMPLATE.replace("{CODE}", code);
+  box.hidden = false;
+  document.getElementById("timerBox").hidden = false;
+  document.getElementById("expiredNote").hidden = true;
+  document.getElementById("copyBtn").hidden = false;
+  var g = document.getElementById("genBtn");
+  g.textContent = "换一个领取码";
+  if (timerId) clearInterval(timerId);
+  startTimer(Date.now() + CONFIG.EXPIRE_MIN * 60 * 1000);
+}
+
+document.getElementById("genBtn").addEventListener("click", function () {
+  if (this.disabled) return;
+  showPrompt();
+  toast("专属提示词已生成");
+});
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+  var text = document.getElementById("promptBox").textContent;
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("已复制，去千问粘贴发送"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast("已复制，去千问粘贴发送"); }, fallback);
+  } else { fallback(); }
+});
+
+/* ================= Toast ================= */
+var toastTimer = null;
+function toast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+}
+</script>
+</body>
+</html>
